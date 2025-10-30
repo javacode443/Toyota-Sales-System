@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.YuyueshijiaDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.YuyueshijiaEntity" id="yuyueshijiaMap">
+        <result property="qichemingcheng" column="qichemingcheng"/>
+        <result property="qicheleixing" column="qicheleixing"/>
+        <result property="qichepinpai" column="qichepinpai"/>
+        <result property="huandangfangshi" column="huandangfangshi"/>
+        <result property="cheshenyanse" column="cheshenyanse"/>
+        <result property="tianchuang" column="tianchuang"/>
+        <result property="chezuo" column="chezuo"/>
+        <result property="yuyueshijian" column="yuyueshijian"/>
+        <result property="beizhu" column="beizhu"/>
+        <result property="kehuzhanghao" column="kehuzhanghao"/>
+        <result property="kehuxingming" column="kehuxingming"/>
+        <result property="shoujihaoma" column="shoujihaoma"/>
+        <result property="xiaoshouzhanghao" column="xiaoshouzhanghao"/>
+        <result property="xiaoshouxingming" column="xiaoshouxingming"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.YuyueshijiaView" >
+
+		SELECT  yuyueshijia.* FROM yuyueshijia  yuyueshijia 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.YuyueshijiaView" >
+		SELECT * FROM yuyueshijia  yuyueshijia <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
